@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cacau Eventos | Fondue de chocolate para eventos em Pelotas</title>
+<meta name="description" content="Mesa de fondue com chocolate nobre, frutas frescas e doces artesanais em Pelotas e região, desde 2010.">
+
+<!-- ===== CONFIGURAÇÃO: edite seus dados aqui ===== -->
+<script>
+const CONFIG = {
+  whatsapp: "5500000000000",   // só números: 55 + DDD + número
+  mensagem: "Olá! Vim pelo site e gostaria de saber mais sobre a Cacau Eventos.",
+  instagram: "https://instagram.com/seuinstagram",
+  email: "contato@exemplo.com",
+  cnpj: "00.000.000/0001-00"
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CORES E FONTES ===== */
+:root{
+  --chocolate:#2B1710; --chocolate-claro:#452619; --chocolate-escuro:#1C0E09;
+  --creme:#F1E1CB; --caramelo:#C79A5E; --cobre:#B8844B; --terracota:#8C4C2E; --vinho:#8C3B4A;
+  --raio:24px; --raio-campo:14px;   /* arredondamento: aumente ou diminua aqui */
+  --titulo:"Bodoni Moda",Georgia,serif; --texto:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--chocolate);color:var(--creme);font:300 1.05rem/1.7 var(--texto)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:3px}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.2}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);margin-bottom:1rem}
+h3{font-size:1.4rem}
+section{padding:4.5rem 1.25rem;scroll-margin-top:6rem;border-top:1px solid rgba(184,132,75,.35)}
+.miolo{max-width:1080px;margin:auto}
+.intro{max-width:62ch;margin-bottom:2.5rem}
+
+/* Menu */
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(43,23,16,.96);border-bottom:1px solid var(--cobre);padding:.5rem 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
+nav{display:flex;gap:1.1rem;overflow-x:auto;white-space:nowrap;max-width:100%;font-size:.92rem;padding:.2rem 0}
+nav a{text-decoration:none}
+nav a:hover{color:var(--caramelo)}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}
+.logo img{width:2.4em;height:2.4em;object-fit:contain}
+.logo-texto{display:flex;flex-direction:column;align-items:center;line-height:1}
+.nome{font:600 1.5em/1 var(--titulo)}
+.nome em{font:italic 400 0.88em/1 var(--titulo);color:var(--caramelo);margin-left:.18em}
+.sub{font:400 .5em/1 var(--titulo);letter-spacing:.3em;text-transform:uppercase;border-top:1px solid var(--cobre);padding-top:.5em;margin-top:.25em;white-space:nowrap}
+
+/* Botões */
+.botao{display:inline-block;font:500 1rem var(--texto);padding:.85rem 1.6rem;border:1px solid var(--cobre);border-radius:2px;background:transparent;color:inherit;text-decoration:none;cursor:pointer}
+.botao.cheio{background:var(--caramelo);border-color:var(--caramelo);color:var(--chocolate)}
+.botoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+
+/* Hero */
+.hero{padding-top:8rem;border:0}
+.hero .miolo{display:grid;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);margin:2rem 0 1rem}
+.hero .logo{font-size:1.35rem}
+
+/* Espaço de foto: mostra o nome do arquivo até a imagem existir */
+.foto{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--chocolate-claro),var(--terracota));display:grid;place-items:center;text-align:center;aspect-ratio:4/3;width:100%;color:var(--creme)}
+.foto span{font-size:.85rem;padding:1rem;word-break:break-all}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .foto{aspect-ratio:4/5;border-radius:200px 200px 2px 2px;border:1px solid var(--cobre)}
+
+.duas{display:grid;gap:2.5rem}
+.destaque{font:400 1.35rem/1.5 var(--titulo);border-left:2px solid var(--cobre);padding-left:1.25rem}
+
+/* Pacotes */
+.grade{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pacote{border:1px solid var(--cobre);padding:2rem 1.5rem;position:relative;display:flex;flex-direction:column}
+.pacote dl{margin:1rem 0 1.5rem;flex:1}
+.pacote dt{font-weight:500;color:var(--caramelo);margin-top:.9rem}
+.selo{position:absolute;top:-.8rem;right:1rem;background:var(--vinho);color:#fff;font-size:.8rem;padding:.1rem .8rem}
+.nota{margin-top:2rem;background:var(--creme);color:var(--chocolate);padding:1.75rem;border-left:5px solid var(--terracota)}
+
+/* Linha do tempo */
+.etapas{list-style:none;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:e}
+.etapas li{counter-increment:e;border-top:1px solid var(--cobre);padding-top:1rem}
+.etapas li::before{content:counter(e);font:400 2.6rem var(--titulo);color:var(--caramelo);display:block}
+
+/* Galeria */
+.galeria{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media(min-width:700px){.galeria{grid-template-columns:repeat(3,1fr)}}
+.galeria figure button{all:unset;display:block;width:100%;cursor:zoom-in}
+.galeria button:focus-visible{outline:2px solid var(--caramelo)}
+figcaption{font-size:.92rem;margin-top:.4rem}
+dialog{margin:auto;border:1px solid var(--cobre);background:var(--chocolate-escuro);color:var(--creme);padding:1rem;width:min(94vw,900px);text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-height:75vh;margin:auto}
+dialog button{margin-top:.8rem}
+
+/* Carrossel */
+.trilho{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;cursor:grab}
+.trilho.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.trilho figure{flex:0 0 min(75%,300px);scroll-snap-align:start}
+.trilho .foto{aspect-ratio:3/4}
+.setas{display:flex;gap:.6rem;margin:1rem 0 2rem}
+.setas button{width:3rem;height:3rem;padding:0}
+
+/* Formulário */
+form{background:var(--creme);color:var(--chocolate);padding:1.5rem;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:4px solid var(--cobre)}
+label{display:block;font-weight:400}
+input,select,textarea{width:100%;font:300 1rem var(--texto);padding:.7rem;border:1px solid var(--terracota);border-radius:2px;background:#fffaf2;color:var(--chocolate)}
+fieldset,.larga{grid-column:1/-1}
+fieldset{border:0}
+fieldset label{display:inline-flex;gap:.4rem;align-items:center;margin:.3rem 1.2rem .3rem 0}
+fieldset input{width:1.1rem;height:1.1rem;accent-color:var(--terracota)}
+form .botao{background:var(--chocolate);color:var(--creme);justify-self:start}
+form :focus-visible{outline-color:var(--chocolate)}
+
+/* Rodapé e WhatsApp flutuante */
+footer{background:var(--chocolate-escuro);border-top:1px solid var(--cobre);padding:3rem 1.25rem 6rem;text-align:center;font-size:.95rem}
+footer p{margin-top:.8rem}
+.flutuante{position:fixed;right:1rem;bottom:1rem;z-index:15;background:var(--caramelo);color:var(--chocolate);font-weight:500;text-decoration:none;padding:.65rem 1.1rem;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+
+@media(min-width:800px){
+  .hero .miolo{grid-template-columns:1.2fr .8fr}
+  .duas{grid-template-columns:1.2fr .8fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== BORDAS ARREDONDADAS ===== */
+.foto,.pacote,.nota,form,dialog{border-radius:var(--raio)}
+.hero .foto{border-radius:200px 200px var(--raio) var(--raio)}
+dialog img,.galeria figure button{border-radius:var(--raio)}
+input,select,textarea{border-radius:var(--raio-campo)}
+.botao,.selo{border-radius:99px}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#topo" style="font-size:.85rem" aria-label="Cacau Eventos, início">
+    <img src="imagens/logo-icone.png" alt="" onerror="this.remove()">
+    <span class="logo-texto"><span class="nome">Cacau<em>eventos</em></span><span class="sub">Chocolateria Artesanal</span></span>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#sobre">Sobre</a><a href="#pacotes">Pacotes</a><a href="#galeria">Galeria</a><a href="#outros">Outros Trabalhos</a><a href="#orcamento">Orçamento</a>
+  </nav>
+</header>
+
+<main>
+<!-- ===== 1. TOPO ===== -->
+<section class="hero" id="topo">
+  <div class="miolo">
+    <div>
+      <div class="logo">
+        <img src="imagens/logo-icone.png" alt="" onerror="this.remove()">
+        <span class="logo-texto"><span class="nome">Cacau<em>eventos</em></span><span class="sub">Chocolateria Artesanal</span></span>
+      </div>
+      <h1>Chocolate nobre servido na hora, na sua festa</h1>
+      <p>Desde 2010, levamos fondue de chocolate e frutas selecionadas a eventos em Pelotas e região.</p>
+      <div class="botoes">
+        <a class="botao cheio" href="#orcamento">Solicitar orçamento</a>
+        <a class="botao" data-wa target="_blank" rel="noopener" href="https://wa.me/5500000000000">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="foto"><span>imagens/hero.jpg</span><img src="imagens/hero.jpg" alt="Mesa de fondue de chocolate com frutas" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ===== 2. SOBRE ===== -->
+<section id="sobre">
+  <div class="miolo duas">
+    <div>
+      <h2>Nossa história</h2>
+      <p>A Cacau Eventos nasceu há 16 anos, com um cuidado que continua igual: saber de onde vem cada ingrediente. As frutas são frescas e escolhidas a dedo, e o chocolate é nobre de verdade.</p>
+      <p style="margin-top:1rem">Queremos que a mesa seja um ponto de encontro da festa, bonita do primeiro ao último convidado.</p>
+    </div>
+    <p class="destaque">Nossa equipe fica durante todo o evento: cuida da mesa, organiza os itens e serve o chocolate derretido na hora.</p>
+  </div>
+</section>
+
+<!-- ===== 3. PACOTES ===== -->
+<section id="pacotes">
+  <div class="miolo">
+    <h2>Nossas modalidades de evento</h2>
+    <p class="intro">Três formatos de fondue. Escolha o que combina com a sua festa e peça o orçamento.</p>
+    <div class="grade">
+      <article class="pacote">
+        <h3>Infantil</h3>
+        <dl><dt>Frutas</dt><dd>Morango e banana</dd><dt>Doces</dt><dd>Balas Fini e quitutes selecionados</dd><dt>Panelas</dt><dd>Conforme o número de convidados</dd><dt>Atendimento</dt><dd>1h30 a 2h</dd></dl>
+        <a class="botao" href="#orcamento" data-pacote="Infantil">Orçar Infantil</a>
+      </article>
+      <article class="pacote">
+        <h3>Essencial</h3>
+        <dl><dt>Frutas</dt><dd>3 opções</dd><dt>Doces</dt><dd>Balas Fini e quitutes selecionados</dd><dt>Panelas</dt><dd>2</dd><dt>Atendimento</dt><dd>2h30</dd></dl>
+        <a class="botao" href="#orcamento" data-pacote="Essencial">Orçar Essencial</a>
+      </article>
+      <article class="pacote">
+        <span class="selo">Mais procurado</span>
+        <h3>Completo</h3>
+        <dl><dt>Frutas</dt><dd>5 opções</dd><dt>Doces e quitutes</dt><dd>Todos os disponíveis</dd><dt>Panelas</dt><dd>3</dd><dt>Atendimento</dt><dd>3h30</dd></dl>
+        <a class="botao cheio" href="#orcamento" data-pacote="Completo">Orçar Completo</a>
+      </article>
+    </div>
+    <aside class="nota">
+      <h3>Pausa especial para a valsa e os protocolos</h3>
+      <p>Em festas de 15 anos e outros eventos com cerimônia, o tempo da valsa não conta no contrato. Pausamos o atendimento e retomamos depois do protocolo, para os convidados aproveitarem sem pressa.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== 4. NO DIA ===== -->
+<section id="como">
+  <div class="miolo">
+    <h2>Como funciona no dia do evento</h2>
+    <ol class="etapas">
+      <li><h3>Montagem</h3><p>Chegamos antes e montamos a mesa com toda a estrutura e os insumos.</p></li>
+      <li><h3>Alinhamento</h3><p>Combinamos com o responsável ou cerimonial o horário de abertura e as pausas, como a valsa.</p></li>
+      <li><h3>Atendimento</h3><p>A equipe serve o chocolate derretido e mantém a mesa organizada e abastecida.</p></li>
+      <li><h3>Encerramento</h3><p>Ao fim do período contratado, desmontamos tudo com discrição.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 5. GALERIA: troque legendas e arquivos aqui ===== -->
+<section id="galeria">
+  <div class="miolo">
+    <h2>Galeria das nossas mesas</h2>
+    <p class="intro">Toque em uma foto para ampliar.</p>
+    <div class="galeria" id="fotos">
+      <figure><button type="button"><span class="foto"><span>imagens/mesa-1.jpg</span><img src="imagens/mesa-1.jpg" alt="Mesa de fondue montada" loading="lazy" onerror="this.remove()"></span></button><figcaption>Mesa montada</figcaption></figure>
+      <figure><button type="button"><span class="foto"><span>imagens/mesa-2.jpg</span><img src="imagens/mesa-2.jpg" alt="Frutas frescas" loading="lazy" onerror="this.remove()"></span></button><figcaption>Frutas frescas</figcaption></figure>
+      <figure><button type="button"><span class="foto"><span>imagens/mesa-3.jpg</span><img src="imagens/mesa-3.jpg" alt="Panelas de chocolate derretido" loading="lazy" onerror="this.remove()"></span></button><figcaption>Chocolate na hora</figcaption></figure>
+      <figure><button type="button"><span class="foto"><span>imagens/mesa-4.jpg</span><img src="imagens/mesa-4.jpg" alt="Balas e quitutes" loading="lazy" onerror="this.remove()"></span></button><figcaption>Doces e quitutes</figcaption></figure>
+      <figure><button type="button"><span class="foto"><span>imagens/mesa-5.jpg</span><img src="imagens/mesa-5.jpg" alt="Equipe atendendo" loading="lazy" onerror="this.remove()"></span></button><figcaption>Nossa equipe</figcaption></figure>
+      <figure><button type="button"><span class="foto"><span>imagens/mesa-6.jpg</span><img src="imagens/mesa-6.jpg" alt="Detalhes da decoração da mesa" loading="lazy" onerror="this.remove()"></span></button><figcaption>Detalhes da mesa</figcaption></figure>
+    </div>
+  </div>
+</section>
+<dialog id="ampliada" aria-label="Foto ampliada"><div></div><button type="button" class="botao">Fechar</button></dialog>
+
+<!-- ===== 6. OUTROS TRABALHOS ===== -->
+<section id="outros">
+  <div class="miolo">
+    <h2>Outros trabalhos</h2>
+    <p class="intro">Além do fondue, fazemos doces artesanais e lembrancinhas para levar um pouco da festa para casa.</p>
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Doces e lembrancinhas">
+      <figure><div class="foto"><span>imagens/doce-morango.jpg</span><img src="imagens/doce-morango.jpg" alt="Morango do amor" loading="lazy" draggable="false" onerror="this.remove()"></div><figcaption>Morango do Amor</figcaption></figure>
+      <figure><div class="foto"><span>imagens/doce-brigadeiro.jpg</span><img src="imagens/doce-brigadeiro.jpg" alt="Brigadeiros gourmet" loading="lazy" draggable="false" onerror="this.remove()"></div><figcaption>Brigadeiros Gourmet</figcaption></figure>
+      <figure><div class="foto"><span>imagens/doce-bala-baiana.jpg</span><img src="imagens/doce-bala-baiana.jpg" alt="Balas baianas" loading="lazy" draggable="false" onerror="this.remove()"></div><figcaption>Bala Baiana</figcaption></figure>
+      <figure><div class="foto"><span>imagens/doce-ovo-colher.jpg</span><img src="imagens/doce-ovo-colher.jpg" alt="Ovo de colher" loading="lazy" draggable="false" onerror="this.remove()"></div><figcaption>Ovos de Colher</figcaption></figure>
+      <figure><div class="foto"><span>imagens/doce-lembrancinha.jpg</span><img src="imagens/doce-lembrancinha.jpg" alt="Lembrancinhas personalizadas" loading="lazy" draggable="false" onerror="this.remove()"></div><figcaption>Lembrancinhas Personalizadas</figcaption></figure>
+    </div>
+    <div class="setas">
+      <button type="button" class="botao" data-seta="-1" aria-label="Anterior">‹</button>
+      <button type="button" class="botao" data-seta="1" aria-label="Próximo">›</button>
+    </div>
+    <a class="botao" href="#orcamento" data-pacote="Apenas Doces/Lembrancinhas">Encomendar doces e lembrancinhas</a>
+  </div>
+</section>
+
+<!-- ===== 7. ORÇAMENTO ===== -->
+<section id="orcamento">
+  <div class="miolo">
+    <h2>Orçamento rápido</h2>
+    <p class="intro">Preencha os dados e o WhatsApp abre com a mensagem pronta. É só apertar enviar.</p>
+    <form id="form">
+      <label>Nome completo *<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
+      <label>Tipo de evento *<select name="tipo" required><option value="">Selecione</option><option>Aniversário Infantil</option><option>15 Anos</option><option>Casamento</option><option>Aniversário Adulto</option><option>Corporativo</option><option>Apenas Lembrancinhas/Doces</option><option>Outro</option></select></label>
+      <label>Pacote de interesse *<select name="pacote" required><option value="">Selecione</option><option>Infantil</option><option>Essencial</option><option>Completo</option><option>Apenas Doces/Lembrancinhas</option><option>Ainda não sei</option></select></label>
+      <label>Data do evento *<input type="date" name="data" required></label>
+      <label>Número aproximado de convidados *<input type="number" name="convidados" min="1" required inputmode="numeric"></label>
+      <label>Cidade/bairro do evento *<input name="local" required pattern=".*\S.*"></label>
+      <fieldset>
+        <legend>Você vai querer doces ou lembrancinhas extras?</legend>
+        <label><input type="checkbox" name="extra" value="Morango do Amor">Morango do Amor</label>
+        <label><input type="checkbox" name="extra" value="Brigadeiros">Brigadeiros</label>
+        <label><input type="checkbox" name="extra" value="Bala Baiana">Bala Baiana</label>
+        <label><input type="checkbox" name="extra" value="Ovos de Colher">Ovos de Colher</label>
+        <label><input type="checkbox" name="extra" value="Lembrancinhas personalizadas">Lembrancinhas personalizadas</label>
+      </fieldset>
+      <label class="larga">Observações ou dúvidas<textarea name="obs" rows="4"></textarea></label>
+      <button class="botao larga">Enviar informações</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===== 8. RODAPÉ ===== -->
+<footer>
+  <div class="logo">
+    <img src="imagens/logo-icone.png" alt="" onerror="this.remove()">
+    <span class="logo-texto"><span class="nome">Cacau<em>eventos</em></span><span class="sub">Chocolateria Artesanal</span></span>
+  </div>
+  <p>Atendimento em Pelotas - RS e região • Desde 2010</p>
+  <p>CNPJ <span id="cnpj">00.000.000/0001-00</span> · <a id="email" href="mailto:contato@exemplo.com">contato@exemplo.com</a></p>
+  <p><a id="insta" href="https://instagram.com/seuinstagram" target="_blank" rel="noopener">Instagram</a> · <a data-wa href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p>© 2026 Cacau eventos — Chocolateria Artesanal. Todos os direitos reservados.</p>
+</footer>
+<a class="flutuante" data-wa href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const linkWa = texto => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+/* Aplica a CONFIG na página */
+$$("[data-wa]").forEach(a => a.href = linkWa(CONFIG.mensagem));
+$("#insta").href = CONFIG.instagram;
+$("#email").href = "mailto:" + CONFIG.email;
+$("#email").textContent = CONFIG.email;
+$("#cnpj").textContent = CONFIG.cnpj;
+
+/* Botões que já selecionam o pacote no formulário */
+const form = $("#form");
+$$("[data-pacote]").forEach(b => b.addEventListener("click", () => {
+  form.pacote.value = b.dataset.pacote;
+  if (b.dataset.pacote.startsWith("Apenas")) form.tipo.value = "Apenas Lembrancinhas/Doces";
+}));
+
+/* Galeria ampliada (Esc fecha sozinho no <dialog>) */
+const dlg = $("#ampliada");
+$$("#fotos button").forEach(b => b.addEventListener("click", () => {
+  const copia = b.querySelector(".foto").cloneNode(true);
+  const img = copia.querySelector("img");
+  dlg.firstElementChild.replaceChildren(img || copia);
+  if (img) img.style.position = "static";
+  dlg.showModal();
+}));
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.tagName === "BUTTON") dlg.close(); });
+
+/* Carrossel: setas e arraste com o mouse (no celular o arraste é nativo) */
+const trilho = $("#trilho");
+$$("[data-seta]").forEach(b => b.addEventListener("click", () =>
+  trilho.scrollBy({ left: b.dataset.seta * (trilho.querySelector("figure").offsetWidth + 20), behavior: "smooth" })));
+let inicio = null;
+trilho.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse") return;
+  inicio = e.clientX + trilho.scrollLeft;
+  trilho.classList.add("arrastando");
+});
+addEventListener("pointermove", e => { if (inicio !== null) trilho.scrollLeft = inicio - e.clientX; });
+addEventListener("pointerup", () => { inicio = null; trilho.classList.remove("arrastando"); });
+
+/* Formulário → WhatsApp (o navegador valida os campos obrigatórios) */
+const hoje = new Date();
+hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+form.data.min = hoje.toISOString().slice(0, 10);
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const v = campo => d.get(campo).trim();
+  const extras = d.getAll("extra");
+  const texto = [
+    "🍫 *Pedido de orçamento, Cacau Eventos*", "",
+    `👤 *Nome:* ${v("nome")}`,
+    `🎉 *Evento:* ${v("tipo")}`,
+    `🍓 *Pacote:* ${v("pacote")}`,
+    `📅 *Data:* ${v("data").split("-").reverse().join("/")}`,
+    `👥 *Convidados:* ${v("convidados")}`,
+    `📍 *Local:* ${v("local")}`,
+    `🎁 *Extras:* ${extras.length ? extras.join(", ") : "nenhum"}`,
+    v("obs") ? `📝 *Observações:* ${v("obs")}` : ""
+  ].join("\n").trim();
+  const janela = window.open(linkWa(texto), "_blank");
+  if (janela) janela.opener = null; else location.href = linkWa(texto);
+});
+</script>
+</body>
+</html>
+```[cite: 3]
+
+Se for deixar o repositório no GitHub como portfólio, lembre de renomear `index_2.html` para `index.html` e `orçamentos.html` para `orcamentos.html` — assim ambos abrem corretamente no navegador e no GitHub Pages.
